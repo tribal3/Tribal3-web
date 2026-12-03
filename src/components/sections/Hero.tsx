@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   HiCode,
@@ -7,6 +8,8 @@ import {
   HiColorSwatch,
   HiCloud,
   HiLightningBolt,
+  HiGift,
+  HiArrowRight,
 } from "react-icons/hi";
 import Scene3D from "@/components/three/Scene3D";
 
@@ -191,6 +194,36 @@ export default function Hero() {
             >
               Explore Services
             </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mx-auto mt-7 max-w-xl rounded-2xl border border-cyan-400/25 bg-gradient-to-r from-cyan-500/15 via-blue-500/5 to-transparent p-4 sm:p-5 lg:mx-0"
+          >
+            <div className="flex flex-col gap-4 text-left sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-500/10">
+                  <HiGift className="text-lg text-cyan-400" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-cyan-300">
+                    New Year Giveaway
+                  </p>
+                  <p className="mt-1 text-sm font-semibold leading-snug text-white sm:text-base">
+                    Win a free professional website for your business
+                  </p>
+                </div>
+              </div>
+              <Link
+                href="/giveaway"
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/20 px-4 py-2.5 text-sm font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/30"
+              >
+                Enter the Lucky Draw
+                <HiArrowRight className="text-base transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
           </motion.div>
 
           <motion.div
